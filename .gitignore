@@ -16,3 +16,9 @@
 **/__pycache__/
 *.py[cod]
 .DS_Store
+/docs/*
+!/docs/architecture.md
+!/docs/deployment.md
+!/docs/development.md
+!/docs/p.md
+!/docs/zfw.md

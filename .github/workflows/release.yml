@@ -49,7 +49,9 @@ jobs:
           go build -trimpath -ldflags "-s -w -X main.version=$env:RELEASE_TAG" -o (Join-Path $package $binary) ./cmd/njupt-net
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item -LiteralPath README.md, LICENSE, config.example.json -Destination $package
-          Copy-Item -LiteralPath docs -Destination $package -Recurse
+          $docs = Join-Path $package 'docs'
+          New-Item -ItemType Directory -Path $docs | Out-Null
+          Copy-Item -LiteralPath docs/architecture.md, docs/deployment.md, docs/development.md, docs/p.md, docs/zfw.md -Destination $docs
           if ($env:GOOS -eq 'windows') {
             $examples = Join-Path $package 'examples/windows'
             New-Item -ItemType Directory -Path $examples | Out-Null

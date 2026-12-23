@@ -29,6 +29,12 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.26.x'
+      - name: Public documentation boundary
+        run: |
+          $unexpected = @(git ls-files --cached --ignored --exclude-standard -- docs)
+          if ($LASTEXITCODE -ne 0 -or $unexpected.Count -ne 0) {
+            throw 'Keep unreviewed documentation out of the public repository'
+          }
       - name: Go tests
         run: go test ./...
       - name: Go vet

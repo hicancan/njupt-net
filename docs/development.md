@@ -38,7 +38,7 @@ pwsh -NoProfile -File examples/windows/tests/test.ps1 -OutputDirectory <OUTPUT_D
 
 ## 校园网集成测试
 
-默认测试不会访问校园服务。实网测试仅供获授权的维护环境使用。安装者和日常开发者可使用公开的离线测试。
+默认测试不会访问校园服务。实网集成测试与 Windows 现场验证仅供获授权的维护环境使用，不作为安装或普通开发步骤。开发时使用上述离线测试即可；不要提交真实账号、校园地址或会话记录。
 
 ## 持续集成
 
@@ -54,7 +54,7 @@ GitHub Actions 在 Windows、Linux、macOS 运行 Go 测试和 vet，并在 Wind
 | Linux | amd64、arm64 | tar.gz |
 | macOS | amd64、arm64 | tar.gz |
 
-归档包含可执行文件、README、公开文档、许可证与配置示例，并生成 `SHA256SUMS`。Windows ZIP 另含 `examples/windows/` 中的生产登录脚本、诊断入口、诊断采集脚本与使用说明，离线测试文件保留在源码仓库。每个归档的可执行程序仍为对应平台的一个 `njupt-net`。发布工作流创建草稿 Release，维护者核对版本说明后发布。版本通过 `njupt-net version` 查询；发布构建将标签写入可执行文件。
+归档包含可执行文件、README、明确列入发布清单的公开文档、许可证与配置示例，并生成 `SHA256SUMS`。Windows ZIP 另含 `examples/windows/` 中的生产登录脚本、诊断入口、诊断采集脚本与使用说明，离线测试文件保留在源码仓库。每个归档的可执行程序仍为对应平台的一个 `njupt-net`。发布工作流创建草稿 Release，维护者核对版本说明后发布。版本通过 `njupt-net version` 查询；发布构建将标签写入可执行文件。
 
 ## 仓库内容
 
